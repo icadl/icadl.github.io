@@ -108,6 +108,9 @@
     .zoom{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#0b5cd5;border:1.5px solid var(--zoom);border-radius:8px;padding:4px 12px 4px 5px;font-size:.88rem;font-weight:600;text-decoration:none;transition:.15s}
     .zoom:hover{background:var(--zoom);color:#fff}
     .zoom .zi{width:22px;height:22px;flex:none}
+    .zinfo{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:#f2f7ff;border:1px dashed #9cc3ff;border-radius:8px;padding:4px 11px;font-size:.84rem;color:var(--ink2)}
+    .zinfo b{color:#0b5cd5;font-weight:600}
+    .zinfo .v{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;user-select:all}
 
     /* talks */
     .talks{list-style:none;margin:0;padding:4px 0}
@@ -525,7 +528,19 @@ function parallel(time, sessions) { return { kind: "parallel", time: time, sessi
     var zoom = item.noZoom ? "" : (typeof r === "string" ? item.zoom : r.zoom);
     var h = '<div class="where">';
     if (room) h += '<span class="room' + (room === "Coming soon" ? ' tba' : '') + '">' + ICON_PIN + '<span><b>Room:</b> ' + esc(room) + '</span></span>';
-    if (zoom) h += '<a class="zoom" href="' + esc(zoom) + '" target="_blank" rel="noopener noreferrer">' + ICON_ZOOM + '<span>Join on Zoom</span></a>';
+    // if (zoom) h += '<a class="zoom" href="' + esc(zoom) + '" target="_blank" rel="noopener noreferrer">' + ICON_ZOOM + '<span>Join on Zoom</span></a>';
+    if (zoom) {
+  h += '<a class="zoom" href="' + esc(zoom) + '" target="_blank" rel="noopener noreferrer">' + ICON_ZOOM + '<span>Join on Zoom</span></a>';
+  var mid = typeof r === "string" ? item.meetingId : r.meetingId;
+  var pwd = typeof r === "string" ? item.passcode  : r.passcode;
+  if (!mid) { var mm = zoom.match(/\/j\/(\d+)/); if (mm) mid = mm[1]; }   /* ดึงจากลิงก์อัตโนมัติ */
+  if (mid || pwd) {
+    h += '<span class="zinfo">' +
+         (mid ? '<span><b>Meeting ID:</b> <span class="v">' + esc(mid) + '</span></span>' : '') +
+         (pwd ? '<span><b>Passcode:</b> <span class="v">' + esc(pwd) + '</span></span>' : '') +
+         '</span>';
+  }
+}
     return h + '</div>';
   }
 
