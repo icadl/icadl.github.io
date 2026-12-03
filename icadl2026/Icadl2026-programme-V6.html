@@ -233,7 +233,8 @@ const ROOM = {
   SOON_B  : { name: "Coming soon", zoom: "https://zoom.us/j/1000000007" },  // Room B track: B4, B5, B6
   SOON_LT : { name: "Coming soon", zoom: "https://zoom.us/j/1000000008" },  // Day 2 lightning talks
   SOON_MTG: { name: "Coming soon", zoom: "https://zoom.us/j/1000000009" },  // Day 3 hybrid meetings (Deans / AP-iNext)
-  SOON    : { name: "Coming soon", zoom: "" }                                // no Zoom
+  SOON    : { name: "Coming soon", zoom: "" },  // no Zoom
+  finish   : { name: "", zoom: "" }                           
 };
 
 /* #####################################################################
@@ -270,20 +271,20 @@ const PROGRAMME = [
   heading: "Day 1", headingSub: "(Wednesday, 2 December 2026)",
   legend: "icadl",
   rows: [
-    plenary("09:00–10:30", "Opening ceremony", { room: ROOM.PK }),
-    plenary("09:30–10:30", "Keynote speaker: Prof. Gobinda Chowdhury", { room: ROOM.PK, style: "keynote" }),
+    plenary("09:00–10:30", "Opening ceremony", { room: ROOM.finish }),
+    plenary("09:30–10:30", "Keynote speaker: Prof. Gobinda Chowdhury", { room: ROOM.finish, style: "keynote" }),
     brk("10:30–10:50", "Coffee and move to paper rooms"),
 
     parallel("10:50–12:05", [
       { code: "A1", title: "Inclusive information access and learning", chair: "Hao-Ren Ke",
-        room: ROOM.COPA207, talks: [
+        room: ROOM.finish, talks: [
         ["10:50–11:05", "#15 [S] Navigating Information Barriers: Information Literacy and Information-Seeking Experiences of Rohingya Refugees in Bangladesh"],
         ["11:05–11:25", "#22 [F] Packing Web Search Results into 40-Character Lines: A Lightweight SERP Transformation Pipeline for Refreshable Braille Displays"],
         ["11:25–11:40", "#34 [S] Web Accessibility in Local E-Government: A WCAG 2.2 Audit of a Provincial Digital Library Service in East Java, Indonesia"],
         ["11:40–11:55", "#85 [S] Navigating Online Learning: Understanding the Barriers and Strategies of Neurodivergent Learners"],
         ["11:55–12:05", "Free time"] ]},
       { code: "B1", title: "Historical document processing", chair: "Kazufumi Fukuda",
-        room: ROOM.COPA208, talks: [
+        room: ROOM.finish, talks: [
         ["10:50–11:10", "#3 [F] Metadata as Prompt Context for Historical OCR Post-Correction"],
         ["11:10–11:30", "#78 [F] From Ephemeral Art Exhibitions to Reliable Digital Corpora: A Reproducible Adaptive OCR Workflow for Heterogeneous Archival Collections"],
         ["11:30–11:45", "#54 [S] From Traceability to Verifiability: Selective Quality Routing and IIIF-Compatible Evidence for Historical Document Restoration"],
@@ -294,7 +295,7 @@ const PROGRAMME = [
 
     parallel("13:05–14:35", [
       { code: "A2", title: "User experience, engagement and reader services", chair: "Joanna Sin",
-        room: ROOM.COPA207, talks: [
+        room: ROOM.finish, talks: [
         ["13:05–13:25", "#6 [F] Exploratory Access to Game Archives through Visual Semantic Search: A User Study of Package Image Retrieval"],
         ["13:25–13:40", "#26 [S] ◇ online Information System Quality and User Continuance Intention in Digital Cultural Heritage Platforms: The Roles of Visualization Experience, Perceived Usefulness, and Cultural Identity"],
         ["13:40–13:55", "#60 [S] Comparing Four User-Facing Messages for Reducing Harmful-Content Engagement: An Exploratory Randomized Experiment"],
@@ -302,7 +303,7 @@ const PROGRAMME = [
         ["14:15–14:30", "#131 [S] ◇ online More Claims, Less Evidence: Bounded Verification of AI-Generated Digital Knowledge Artifacts"],
         ["14:30–14:35", "Free time"] ]},
       { code: "B2", title: "Language-model methods: reliability and communication", chair: "Emanuela Boros",
-        room: ROOM.COPA208, talks: [
+        room: ROOM.finish, talks: [
         ["13:05–13:25", "#2 [F] Detecting Generative AI Content in Digital Libraries: A Hybrid Framework for Information Integrity in Southeast Asian Cultural Heritage Collections"],
         ["13:25–13:40", "#84 [S] MITI-Based Evaluation of Motivational Interviewing Dialogues Using LLM-as-a-Judge"],
         ["13:40–14:00", "#105 [F] Compressing Inter-Model Communication: Transferring Each Sentence as a Single Hidden-State Vector"],
@@ -313,13 +314,13 @@ const PROGRAMME = [
 
     parallel("14:55–16:05", [
       { code: "A3", title: "Knowledge organisation and heritage metadata", chair: "Magnus Pfeffer",
-        room: ROOM.COPA207, talks: [
+        room: ROOM.finish, talks: [
         ["14:55–15:15", "#59 [F] Semantic Modeling of Traditional Wooden Boatbuilding Knowledge Using CIDOC CRM"],
         ["15:15–15:30", "#81 [S] Cultural Semantic Spans for Low-Resource Heritage Metadata: Evidence from Japanese–Chinese Ukiyo-e Titles"],
         ["15:30–15:50", "#95 [F] A Multi-layer Context Metadata Model for Environmental Sound Archives: Initial Implementation of Weather Metadata"],
         ["15:50–16:05", "#104 [S] ◇ online CAFE: Confidence-Aware Framework for Entity Enrichment in Historical Digitised Documents"] ]},
       { code: "B3", title: "Scholarly metadata extraction; infrastructure spotlight", chair: "Wirapong Chansanam",
-        room: ROOM.COPA208, talks: [
+        room: ROOM.finish, talks: [
         ["14:55–15:10", "#97 [S] Exploring README Files as Sources of Research Data Metadata"],
         ["15:10–15:25", "#103 [S] Where Are Research Data Published? Identifying Their Publication URLs in Scholarly Papers"],
         ["15:25–15:40", "#120 [S] Evaluation of Large Language Models for Japanese Bibliographic Reference Parsing across Diverse Citation Styles"],
@@ -327,26 +328,26 @@ const PROGRAMME = [
         ["16:00–16:05", "Free time"] ]}
     ]),
 
-    plenary("15:00–16:00", "ICADL Steering Committee Meeting", { closed: true, room: ROOM.Udon }),
+    plenary("15:00–16:00", "ICADL Steering Committee Meeting", { closed: true, room: ROOM.finish }),
 
     brk("16:05–16:25", "Coffee and room change"),
 
     parallel("16:25–17:25", [
       { code: "A4", title: "AI literacy and research training", chair: "Di Wang",
-        room: ROOM.COPA207, talks: [
+        room: ROOM.finish, talks: [
         ["16:25–16:40", "#115 [S] Investigating Information and AI Literacy Among Generation Z Students: Associations with Environmental and Individual Factors"],
         ["16:40–16:55", "#149 [S] ◇ online Comparing Local and International Students' Generative AI Perception, Use, and Preferred University Support"],
         ["16:55–17:15", "#134 [F] Rethinking Information Literacy in the Age of Generative AI: An ACRL Framework-Based Approach to AI for Research Training in an Academic Library"],
         ["17:15–17:25", "Free time"] ]},
       { code: "B4", title: "Visual and audiovisual information processing", chair: "Jun Deng",
-        room: ROOM.COPA208, talks: [
+        room: ROOM.finish, talks: [
         ["16:25–16:45", "#8 [F] Retrieving Instance Segmentation Models using Local Image Features via Transformer Encoder"],
         ["16:45–17:05", "#119 [F] Multimodal Topic Segmentation of Japanese Television News for Digital Archives"],
         ["17:05–17:20", "#139 [S] Background Diversification for Improved Object Detection in Illustrated Images"],
         ["17:20–17:25", "Free time"] ]}
     ]),
 
-    plenary("17:30–19:30", "Official banquet", { room: ROOM.BANQUET, style: "social" })
+    plenary("17:30–19:30", "Official banquet", { room: ROOM.finish, style: "social" })
   ]
 },
 
